@@ -135,7 +135,8 @@ jobs:
             file "$STORE" || true
             od -An -tx1 -N16 "$STORE" || true
             keytool -list -keystore "$STORE" -storepass "$STORE_PASSWORD" 2>&1 | tail -8 || true
-            if LC_ALL=C grep -qE '^[A-Za-z0-9+/=[:space:]]+
+            if LC_ALL=C grep -qE '^[A-Za-z0-9+/=[:space:]]+$' "$STORE"; then
+              cp "$STORE" "$STORE.base64"
               if base64 --decode "$STORE.base64" > "$STORE.second" 2>/dev/null &&
                  keytool -list -keystore "$STORE.second" -storepass "$STORE_PASSWORD" >/dev/null 2>&1; then
                 mv "$STORE.second" "$STORE"
