@@ -17,3 +17,5 @@ Imposed Store 1.0.6 refreshes icons from installed Android packages, uses locali
 <!-- Imposed Store 1.0.7 production build trigger: dedicated self-update settings, faster catalogue/icon loading, installer handoff, and source manager improvements. -->
 
 <!-- Rebuild Imposed Store 1.0.7 after Kotlin compile fix -->
+
+The private source repository publishes new production versions automatically through this release repository's build workflow. The current source version is 1.0.8.
