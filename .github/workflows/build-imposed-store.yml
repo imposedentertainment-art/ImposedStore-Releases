@@ -69,12 +69,11 @@ jobs:
           SOURCE_VERSION="$(grep -m1 -E '^[[:space:]]*versionName[[:space:]]*=' app/build.gradle.kts | cut -d '"' -f 2)"
           CURRENT_CODE="$(jq -r '.versionCode // 0' "$GITHUB_WORKSPACE/latest.json")"
           CURRENT_VERSION="$(jq -r '.version // "0.0.0"' "$GITHUB_WORKSPACE/latest.json")"
-          SORTED_VERSION="$(printf '%s\\n' "$CURRENT_VERSION" "$SOURCE_VERSION" | sort -V | tail -n 1)"
           if [[ -z "$SOURCE_CODE" || -z "$SOURCE_VERSION" ]]; then
             echo "::error::Could not read versionCode/versionName from app/build.gradle.kts."
             exit 1
           fi
-          if [[ "$SOURCE_VERSION" != "$CURRENT_VERSION" && "$SORTED_VERSION" == "$SOURCE_VERSION" ]] && (( SOURCE_CODE > CURRENT_CODE )); then
+          if (( SOURCE_CODE > CURRENT_CODE )); then
             echo "Detected Imposed Store $SOURCE_VERSION ($SOURCE_CODE)."
             echo "should_build=true" >> "$GITHUB_OUTPUT"
           else
