@@ -23,3 +23,5 @@ The private source repository publishes new production versions automatically th
 Imposed Store production source has been updated to version 1.0.9 (versionCode 10). This commit requests the signed production build from the private source repository.
 
 Retry production build for Imposed Store 1.0.9 after fixing the Android DownloadManager retry API.
+
+Final feature-complete Imposed Store production source version: 1.0.10 (versionCode 11). Build and publish the signed APK from the private main branch.
