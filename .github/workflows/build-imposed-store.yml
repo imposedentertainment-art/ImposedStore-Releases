@@ -65,8 +65,8 @@ jobs:
         working-directory: source
         run: |
           set -euo pipefail
-          SOURCE_CODE="$(sed -n 's/^[[:space:]]*versionCode = \\([0-9][0-9]*\\)$/\\1/p' app/build.gradle.kts | head -n 1)"
-          SOURCE_VERSION="$(sed -n 's/^[[:space:]]*versionName = "\\([^"]*\\)"$/\\1/p' app/build.gradle.kts | head -n 1)"
+          SOURCE_CODE="$(grep -m1 -E '^[[:space:]]*versionCode[[:space:]]*=[[:space:]]*[0-9]+' app/build.gradle.kts | grep -oE '[0-9]+')"
+          SOURCE_VERSION="$(grep -m1 -E '^[[:space:]]*versionName[[:space:]]*=' app/build.gradle.kts | cut -d '"' -f 2)"
           CURRENT_CODE="$(jq -r '.versionCode // 0' "$GITHUB_WORKSPACE/latest.json")"
           CURRENT_VERSION="$(jq -r '.version // "0.0.0"' "$GITHUB_WORKSPACE/latest.json")"
           SORTED_VERSION="$(printf '%s\\n' "$CURRENT_VERSION" "$SOURCE_VERSION" | sort -V | tail -n 1)"
