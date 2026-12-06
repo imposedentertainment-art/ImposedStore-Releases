@@ -10,3 +10,5 @@ Imposed Store 1.0.3 additionally deduplicates the same Android package across co
 Imposed Store reads the latest private-source build and publishes the signed APK here. The catalogue contains the built-in Imposed apps and community repositories; community F-Droid icons are resolved from each repository's index-v1 metadata.
 
 Imposed Store 1.0.5 adds itself as a built-in updateable app and resolves F-Droid localized display names from index-v1 metadata.
+
+Imposed Store 1.0.6 refreshes icons from installed Android packages, uses localized F-Droid metadata graphics, and presents Play Store-inspired app actions and catalogue rows. Installed apps show Open or Update instead of Install; duplicate active downloads are blocked.
