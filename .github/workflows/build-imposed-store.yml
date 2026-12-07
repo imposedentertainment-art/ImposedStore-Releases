@@ -193,9 +193,15 @@ jobs:
           TAG="v$VERSION"
           ASSET="ImposedStore-$VERSION.apk"
           cp "$APK_PATH" "$RUNNER_TEMP/$ASSET"
-          gh release create "$TAG" "$RUNNER_TEMP/$ASSET" \
-            --repo "$GITHUB_REPOSITORY" --title "Imposed Store $VERSION" \
-            --notes "Imposed Store $VERSION (version code $VERSION_CODE)."
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$RUNNER_TEMP/$ASSET" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "Imposed Store $VERSION" \
+              --notes "Imposed Store $VERSION (version code $VERSION_CODE)."
+          else
+            gh release create "$TAG" "$RUNNER_TEMP/$ASSET" \
+              --repo "$GITHUB_REPOSITORY" --title "Imposed Store $VERSION" \
+              --notes "Imposed Store $VERSION (version code $VERSION_CODE)."
+          fi
           DOWNLOAD_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ASSET"
           curl --fail --silent --show-error --location --retry 3 \
             --output "$RUNNER_TEMP/verified-store.apk" "$DOWNLOAD_URL"
