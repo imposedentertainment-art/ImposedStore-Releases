@@ -121,3 +121,9 @@ Build retry for Imposed Store 1.1.0 after resolving Kotlin compilation issue.
 - Adds download-history filters for active, completed and failed downloads.
 - Adds haptic-feedback preference and expanded local diagnostics.
 - Retains source locks, package/signature verification, downgrade protection and the existing production signing identity.
+
+
+## Imposed Store 1.2.2 (versionCode 23)
+
+- Moves offline catalogue snapshots into compressed app-private storage and performs cache I/O off the main thread.
+- Makes background update notifications respect the user's paused-update list.
