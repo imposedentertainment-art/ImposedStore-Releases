@@ -3,8 +3,6 @@ name: Build and publish Imposed Store
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -12,7 +10,7 @@ permissions:
 
 concurrency:
   group: imposed-store-production-builds-1-5-1
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
