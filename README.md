@@ -90,3 +90,9 @@ Build retry for Imposed Store 1.1.0 after resolving Kotlin compilation issue.
 - Shows download source and installation outcome in Library.
 - Adds individual and bulk deletion for only Imposed Store-managed download records and files.
 - Preserves app-private storage boundaries; no broad storage permission is requested.
+
+
+## Imposed Store 1.1.2 (versionCode 19)
+
+- Hardens the exported download-completion receiver to process only Imposed Store-tracked download IDs and exact HTTPS request URLs.
+- Rejects APKs without a known Android package ID or catalogue source before installation.
