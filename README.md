@@ -144,3 +144,6 @@ Retry Imposed Store 1.4.0 production build after correcting the Kotlin source in
 
 
 Retry production build for Imposed Store 1.4.0 (versionCode 25) using the latest private source commit. A Kotlin lightColorScheme syntax error has been corrected. Preserve the production signing identity and publish only the verified APK and manifest; keep private source code private.
+
+
+Retry production build for Imposed Store 1.4.1 (versionCode 26): emergency startup-crash fix restoring the last known working storefront. Build from private main, preserve the existing production signing identity and publish only the verified APK plus latest.json. Do not publish private source code.
