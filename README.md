@@ -213,3 +213,8 @@ Build the latest private source. This release additionally pins Imposed Store's 
 
 
 Retry Imposed Store 1.6.2 production build after correcting the synchronous download-metadata persistence return values. Build private main at versionCode 35, run the release unit tests, preserve the pinned production signing certificate, and publish only the verified APK and latest.json.
+
+
+## Imposed Store 1.7.0 production build request (versionCode 36)
+
+Build the latest private main source. This release separates the storefront Compose screens from activity/navigation state, corrects the Games destination so it only displays game listings and game categories (with a truthful empty state), and preserves the 1.6.x APK verification, F-Droid signed-index verification, durable download metadata, first-party signer pin and signing-key continuity gates. Preserve package art.imposed.store and the existing signing key. Publish only the verified APK and latest.json; never expose private source code.
