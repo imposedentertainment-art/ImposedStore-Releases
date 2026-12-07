@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: imposed-store-production-builds-1-5-1
+  group: imposed-store-production-1-5-1-final-20261207
   cancel-in-progress: true
 
 jobs:
