@@ -67,3 +67,15 @@ Final feature-complete Imposed Store production source version: 1.0.10 (versionC
 - Displays alternative repositories and their available versions without creating duplicate app listings.
 - Improves installation failure explanations for blocked, incompatible, conflicting-signature, invalid and insufficient-storage cases.
 - Retains APK package and signing-certificate verification before installation.
+
+
+## Imposed Store 1.1.0 (versionCode 17)
+
+- Major storefront UX refresh inspired by familiar app-store navigation patterns, without copying Google Play branding or layout assets.
+- Bottom navigation is Home, Games, Updates and Library; Settings lives in the top-right control. Home clears active filters.
+- Adds animated page transitions and robust icon loading fallbacks.
+- Locks each installed package to the repository used for installation. A different repository cannot update or replace it; uninstall is required before changing sources.
+- Enforces source lock, package identity, signing certificate continuity and downgrade protection again after download.
+- Adds visible Updates destination, periodic background update checks (6/12/24 hours), startup-check preference and notification permission handling.
+- Adds deletion for Imposed Store-managed downloads and an in-app cache cleanup control.
+- Retains the existing application ID and persistent release signing key.
