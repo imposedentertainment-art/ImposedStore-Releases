@@ -210,3 +210,6 @@ Build the latest private main source. This release hardens APK installation by c
 ## Imposed Store 1.6.2 production build request (versionCode 35)
 
 Build the latest private source. This release additionally pins Imposed Store's own APK updates to the established production signing certificate, on top of the signed F-Droid index verification and the installation, catalogue, settings, diagnostics and release-workflow hardening. Preserve package art.imposed.store and the existing signing key. Publish only the verified APK and latest.json; never expose private source code.
+
+
+Retry Imposed Store 1.6.2 production build after correcting the synchronous download-metadata persistence return values. Build private main at versionCode 35, run the release unit tests, preserve the pinned production signing certificate, and publish only the verified APK and latest.json.
