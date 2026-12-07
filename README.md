@@ -49,3 +49,11 @@ Final feature-complete Imposed Store production source version: 1.0.10 (versionC
 - Moves source management into Settings rather than giving it a permanent primary navigation slot.
 - Adds a prominent storefront hero and dedicated Games and Search destinations.
 - Retains local catalogue data, saved apps, downloads and preferences.
+
+## Imposed Store 1.0.14 (versionCode 15)
+
+- Removes the custom repository feature entirely.
+- Removes the Sources screen and its Settings entry.
+- Keeps the built-in Imposed Entertainment, ApexPulse and F-Droid catalogues active and refreshable.
+- Clears previously saved custom repository configuration so removed sources are no longer queried.
+- Preserves local-only operation, the existing application ID and release signing key.
