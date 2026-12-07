@@ -141,3 +141,6 @@ Build and publish the signed Imposed Store 1.4.0 APK from the private source rep
 
 
 Retry Imposed Store 1.4.0 production build after correcting the Kotlin source interpolation in the private main branch. Build the latest private source at versionCode 25 and preserve the existing signing identity.
+
+
+Retry production build for Imposed Store 1.4.0 (versionCode 25) using the latest private source commit. A Kotlin lightColorScheme syntax error has been corrected. Preserve the production signing identity and publish only the verified APK and manifest; keep private source code private.
