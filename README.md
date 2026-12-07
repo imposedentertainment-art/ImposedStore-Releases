@@ -82,3 +82,11 @@ Final feature-complete Imposed Store production source version: 1.0.10 (versionC
 
 
 Build retry for Imposed Store 1.1.0 after resolving Kotlin compilation issue.
+
+
+## Imposed Store 1.1.1 (versionCode 18)
+
+- Retains APKs downloaded by Imposed Store in its app-managed DownloadManager area until deleted by the user.
+- Shows download source and installation outcome in Library.
+- Adds individual and bulk deletion for only Imposed Store-managed download records and files.
+- Preserves app-private storage boundaries; no broad storage permission is requested.
