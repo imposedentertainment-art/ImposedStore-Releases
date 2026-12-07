@@ -218,3 +218,7 @@ Retry Imposed Store 1.6.2 production build after correcting the synchronous down
 ## Imposed Store 1.7.0 production build request (versionCode 36)
 
 Build the latest private main source. This release separates the storefront Compose screens from activity/navigation state, corrects the Games destination so it only displays game listings and game categories (with a truthful empty state), and preserves the 1.6.x APK verification, F-Droid signed-index verification, durable download metadata, first-party signer pin and signing-key continuity gates. Preserve package art.imposed.store and the existing signing key. Publish only the verified APK and latest.json; never expose private source code.
+
+## Imposed Store 1.7.1 production build request (versionCode 37)
+
+Build the latest private main source. This release repairs F-Droid catalogue loading by verifying the signed index with Android-compatible JarFile verification, and fixes the Imposed Store self-update action by allowing only its own package through the source-lock exception while retaining the pinned production signer and Android's installed-signature compatibility checks. Preserve package art.imposed.store and the existing production signing key. Run all release unit tests and publish only the verified signed APK and latest.json; never expose private source code.
