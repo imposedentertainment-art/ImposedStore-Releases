@@ -200,3 +200,8 @@ Build the latest private main source now that download metadata recovery, persis
 
 
 Production build request: Build Imposed Store 1.5.1 (versionCode 32) from the latest private main source after fixing Android signing lineage API usage and local download refresh declaration order. Preserve application ID art.imposed.store and the existing production signing identity. Publish only the verified signed APK and latest.json; never publish private source code.
+
+
+## Imposed Store 1.6.0 production build request (versionCode 33)
+
+Build the latest private main source. This release hardens APK installation by checking the exact catalogue package/version identity, rejecting invalid SHA-256 metadata, enforcing a bounded download size, persisting release metadata across retries, surfacing failed self-update checks and partial catalogue outages, validating imported settings, and adding unit tests for artifact validation. The production workflow must run unit tests and enforce signing-certificate continuity from the first release manifest that records the certificate. Preserve package art.imposed.store and the existing signing key. Publish only the verified APK and latest.json; never expose private source code.
