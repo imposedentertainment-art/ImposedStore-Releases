@@ -195,3 +195,5 @@ Build the latest private main source now that download metadata recovery, persis
 <!-- Final trigger: private main now includes crash-safe download metadata recovery and gzip/HTTPS catalogue transport. -->
 
 <!-- Rebuild 1.5.1 after off-main-thread catalogue filtering and non-exported uninstall receiver hardening. -->
+
+<!-- Build 1.5.1 now: private source includes final search responsiveness, installer recovery and source-lock security fixes. -->
