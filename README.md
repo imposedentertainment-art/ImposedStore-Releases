@@ -33,3 +33,12 @@ Final feature-complete Imposed Store production source version: 1.0.10 (versionC
 - Verifies the downloaded APK package identifier against the catalogue entry before installation.
 - Keeps Android's required confirmation flow for fresh installs and any update that is not eligible for silent handling.
 - Preserves the existing application ID and persistent release signing key.
+
+## Imposed Store 1.0.12 (versionCode 13)
+
+- Expands app details with publisher and project links when supplied by repository metadata.
+- Displays APK size, minimum Android API, architecture and release-channel information when available.
+- Adds a permissions viewer for installed applications using Android package metadata.
+- Adds explicit messaging when permissions cannot be inspected before installation.
+- Improves repository metadata extraction for GitHub releases and F-Droid indexes.
+- Keeps catalogue and preferences local; no account, database or hosted backend is introduced.
