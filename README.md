@@ -182,3 +182,5 @@ Build and publish the signed Imposed Store 1.5.1 APK from the latest private mai
 <!-- Production build trigger via merge: Imposed Store 1.5.1 versionCode 32. -->
 
 <!-- Final 1.5.1 build trigger after production queue reset. -->
+
+<!-- Rebuild 1.5.1 including install retry without redownloading. -->
