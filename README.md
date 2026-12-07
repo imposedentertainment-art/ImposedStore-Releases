@@ -25,3 +25,11 @@ Imposed Store production source has been updated to version 1.0.9 (versionCode 1
 Retry production build for Imposed Store 1.0.9 after fixing the Android DownloadManager retry API.
 
 Final feature-complete Imposed Store production source version: 1.0.10 (versionCode 11). Build and publish the signed APK from the private main branch.
+
+## Imposed Store 1.0.11 (versionCode 12)
+
+- Adds the Android update-install permission declaration and eligible no-user-action update requests through PackageInstaller.
+- Adds an installation-permission status and settings shortcut.
+- Verifies the downloaded APK package identifier against the catalogue entry before installation.
+- Keeps Android's required confirmation flow for fresh installs and any update that is not eligible for silent handling.
+- Preserves the existing application ID and persistent release signing key.
