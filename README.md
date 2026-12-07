@@ -158,3 +158,8 @@ Build and publish the signed Imposed Store 1.4.2 APK from the latest private mai
 
 
 Retry Imposed Store 1.4.2 production build after fixing the discovery tab's local sort-state references. Build the latest private main source at versionCode 28, preserve the existing production signing identity, and publish only the verified APK and latest.json.
+
+
+## Imposed Store 1.4.3 production build request (versionCode 29)
+
+Build and publish the signed Imposed Store 1.4.3 APK from the latest private main source. This release implements Gemini's app-detail sheet as a native draggable modal with a dimmed backdrop, scrollable details and permanently pinned actions. Preserve application ID art.imposed.store and the existing production signing identity. Publish only the verified APK and latest.json; keep private source code private.
