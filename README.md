@@ -147,3 +147,6 @@ Retry production build for Imposed Store 1.4.0 (versionCode 25) using the latest
 
 
 Retry production build for Imposed Store 1.4.1 (versionCode 26): emergency startup-crash fix restoring the last known working storefront. Build from private main, preserve the existing production signing identity and publish only the verified APK plus latest.json. Do not publish private source code.
+
+
+Rebuild Imposed Store 1.4.1 (versionCode 27) from private main. This is a corrected redesigned build, not the temporary rollback build. Replace the existing v1.4.1 APK asset using the workflow's clobber-safe release publishing path, verify the remote SHA-256, and update latest.json. Keep private source private.
