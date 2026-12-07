@@ -178,3 +178,5 @@ Build and publish the signed Imposed Store 1.4.4 APK from the latest private mai
 Build and publish the signed Imposed Store 1.5.1 APK from the latest private main source. This update improves search and filtered discovery, download-state refresh and unique download handling, protects installer staging files during cache cleanup, blocks invalid install targets, and releases source locks only after Android confirms a full uninstall. Preserve application ID art.imposed.store and the existing production signing identity. Publish only the verified APK and latest.json; keep private source code private.
 
 <!-- Rebuild 1.5.1 from the latest private main after install-confirmation recovery and icon-rendering optimisations. -->
+
+<!-- Production build trigger via merge: Imposed Store 1.5.1 versionCode 32. -->
