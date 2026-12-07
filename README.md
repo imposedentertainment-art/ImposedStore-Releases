@@ -102,3 +102,13 @@ Build retry for Imposed Store 1.1.0 after resolving Kotlin compilation issue.
 
 - Clearly labels newer releases found in other repositories without offering them as updates for an app locked to its original source.
 - Explains that uninstalling is required before changing repositories and may remove local app data.
+
+
+## Imposed Store 1.2.0 (versionCode 21)
+
+- Adds typo-tolerant search across app names, summaries, package IDs, developers and categories.
+- Adds catalogue sorting by recommended order, most recently updated, name, source and download size.
+- Adds an installed-only filter, compact app-card density, accent colours and reduced-motion preference.
+- Records the last successful catalogue refresh and adds local device/build diagnostics.
+- Carries forward the existing screenshot galleries, release notes, app metadata, source-locking, signing verification, update-all, download management, cache controls and self-update flow.
+- No database, accounts, custom repositories or hosted backend.
