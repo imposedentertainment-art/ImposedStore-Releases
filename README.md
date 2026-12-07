@@ -79,3 +79,6 @@ Final feature-complete Imposed Store production source version: 1.0.10 (versionC
 - Adds visible Updates destination, periodic background update checks (6/12/24 hours), startup-check preference and notification permission handling.
 - Adds deletion for Imposed Store-managed downloads and an in-app cache cleanup control.
 - Retains the existing application ID and persistent release signing key.
+
+
+Build retry for Imposed Store 1.1.0 after resolving Kotlin compilation issue.
