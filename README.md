@@ -42,3 +42,10 @@ Final feature-complete Imposed Store production source version: 1.0.10 (versionC
 - Adds explicit messaging when permissions cannot be inspected before installation.
 - Improves repository metadata extraction for GitHub releases and F-Droid indexes.
 - Keeps catalogue and preferences local; no account, database or hosted backend is introduced.
+
+## Imposed Store 1.0.13 (versionCode 14)
+
+- Replaces the old four-destination bar with a five-destination storefront: Home, Games, Search, Library and Settings.
+- Moves source management into Settings rather than giving it a permanent primary navigation slot.
+- Adds a prominent storefront hero and dedicated Games and Search destinations.
+- Retains local catalogue data, saved apps, downloads and preferences.
