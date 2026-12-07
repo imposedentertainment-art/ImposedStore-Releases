@@ -1,0 +1,224 @@
+name: Build and publish Imposed Store (recovery)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: imposed-store-release-recovery
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download current release manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/$GITHUB_REPOSITORY/contents/latest.json?ref=main" --jq '.content' > "$RUNNER_TEMP/manifest.b64" 2>/dev/null; then
+            base64 --decode "$RUNNER_TEMP/manifest.b64" > latest.json
+          else
+            printf '{"version":"0.0.0","versionCode":0,"minimumVersion":"1.0.0","downloadUrl":"","sha256":""}\n' > latest.json
+          fi
+          jq -e '.version and .versionCode != null' latest.json >/dev/null
+
+      - name: Validate required secrets
+        env:
+          SOURCE_TOKEN: ${{ secrets.STORE_SOURCE_TOKEN }}
+          KEYSTORE_B64: ${{ secrets.STORE_SIGNING_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.STORE_SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.STORE_SIGNING_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for item in SOURCE_TOKEN KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [[ -z "${!item}" ]]; then
+              echo "::error::$item is not configured in this release repository."
+              exit 1
+            fi
+          done
+
+      - name: Download private source
+        env:
+          SOURCE_TOKEN: ${{ secrets.STORE_SOURCE_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p source
+          curl --fail --silent --show-error --location --retry 3 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $SOURCE_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/imposedentertainment-art/imposed-store/tarball/main" \
+            | tar -xz --strip-components=1 -C source
+
+      - name: Detect newer source version
+        id: gate
+        working-directory: source
+        run: |
+          set -euo pipefail
+          SOURCE_CODE="$(grep -m1 -E '^[[:space:]]*versionCode[[:space:]]*=' app/build.gradle.kts | sed -E 's/.*=[[:space:]]*([0-9]+).*/\1/')"
+          SOURCE_VERSION="$(grep -m1 -E '^[[:space:]]*versionName[[:space:]]*=' app/build.gradle.kts | sed -E 's/.*=[[:space:]]*"([^"]+)".*/\1/')"
+          CURRENT_CODE="$(jq -r '.versionCode // 0' "$GITHUB_WORKSPACE/latest.json")"
+          CURRENT_VERSION="$(jq -r '.version // "0.0.0"' "$GITHUB_WORKSPACE/latest.json")"
+          if [[ -z "$SOURCE_CODE" || -z "$SOURCE_VERSION" ]]; then
+            echo "::error::Could not read app version from Gradle."
+            exit 1
+          fi
+          if (( SOURCE_CODE > CURRENT_CODE )); then
+            echo "Detected Imposed Store $SOURCE_VERSION ($SOURCE_CODE)."
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No newer source release. Published version: $CURRENT_VERSION ($CURRENT_CODE)."
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Java 17
+        if: ${{ steps.gate.outputs.should_build == 'true' }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configure Android SDK
+        if: ${{ steps.gate.outputs.should_build == 'true' }}
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          if [[ -x "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" ]]; then
+            SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          else
+            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          fi
+          test -x "$SDKMANAGER"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          test -f "$SDK_ROOT/platforms/android-35/android.jar"
+          test -x "$SDK_ROOT/build-tools/35.0.0/apksigner"
+
+      - name: Set up Gradle
+        if: ${{ steps.gate.outputs.should_build == 'true' }}
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Restore and validate persistent signing key
+        if: ${{ steps.gate.outputs.should_build == 'true' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.STORE_SIGNING_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_SIGNING_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.STORE_SIGNING_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          STORE="$RUNNER_TEMP/imposed-store-release.jks"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$STORE"
+          test -s "$STORE"
+          chmod 600 "$STORE"
+          if ! keytool -list -keystore "$STORE" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
+            echo "::error::Decoded signing key is invalid, or its store password/alias does not match."
+            exit 1
+          fi
+          echo "Persistent signing keystore and alias validated."
+          echo "STORE_RELEASE_KEYSTORE=$STORE" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        if: ${{ steps.gate.outputs.should_build == 'true' }}
+        working-directory: source
+        env:
+          STORE_RELEASE_STORE_PASSWORD: ${{ secrets.STORE_SIGNING_STORE_PASSWORD }}
+          STORE_RELEASE_KEY_ALIAS: ${{ secrets.STORE_SIGNING_KEY_ALIAS }}
+          STORE_RELEASE_KEY_PASSWORD: ${{ secrets.STORE_SIGNING_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          gradle --no-daemon --max-workers=2 --console=plain :app:assembleRelease
+
+      - name: Verify APK
+        if: ${{ steps.gate.outputs.should_build == 'true' }}
+        id: verify
+        working-directory: source
+        run: |
+          set -euo pipefail
+          APK="$PWD/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -v 4 "$APK"
+          CERT_INFO="$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK")"
+          CERT_SHA256="$(printf '%s\n' "$CERT_INFO" | sed -n 's/.*certificate SHA-256 digest: *//p' | head -n 1 | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          test -n "$CERT_SHA256"
+          VERSION_CODE="$(grep -m1 -E '^[[:space:]]*versionCode[[:space:]]*=' app/build.gradle.kts | sed -E 's/.*=[[:space:]]*([0-9]+).*/\1/')"
+          VERSION="$(grep -m1 -E '^[[:space:]]*versionName[[:space:]]*=' app/build.gradle.kts | sed -E 's/.*=[[:space:]]*"([^"]+)".*/\1/')"
+          BADGING="$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK")"
+          grep -F "package: name='art.imposed.store' versionCode='$VERSION_CODE' versionName='$VERSION'" <<< "$BADGING" >/dev/null
+          grep -Eq "^application-icon(-[0-9]+)?:'res/" <<< "$BADGING" || { echo "::error::Launcher icon missing from APK."; exit 1; }
+          SHA256="$(sha256sum "$APK" | awk '{print $1}')"
+          echo "apk=$APK" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          echo "certificate_sha256=$CERT_SHA256" >> "$GITHUB_OUTPUT"
+
+      - name: Upload verified APK artifact
+        if: ${{ steps.gate.outputs.should_build == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ImposedStore-${{ steps.verify.outputs.version }}-${{ steps.verify.outputs.version_code }}
+          path: ${{ steps.verify.outputs.apk }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish APK and update manifest
+        if: ${{ steps.gate.outputs.should_build == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.verify.outputs.version }}
+          VERSION_CODE: ${{ steps.verify.outputs.version_code }}
+          APK_SHA256: ${{ steps.verify.outputs.sha256 }}
+          APK_PATH: ${{ steps.verify.outputs.apk }}
+        run: |
+          set -euo pipefail
+          CURRENT_CODE="$(jq -r '.versionCode // 0' latest.json)"
+          if (( VERSION_CODE <= CURRENT_CODE )); then
+            echo "::error::Refusing to publish a non-increasing versionCode."
+            exit 1
+          fi
+          TAG="v$VERSION"
+          ASSET="ImposedStore-$VERSION.apk"
+          cp "$APK_PATH" "$RUNNER_TEMP/$ASSET"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$RUNNER_TEMP/$ASSET" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "Imposed Store $VERSION" \
+              --notes "Imposed Store $VERSION (version code $VERSION_CODE)."
+          else
+            gh release create "$TAG" "$RUNNER_TEMP/$ASSET" \
+              --repo "$GITHUB_REPOSITORY" --title "Imposed Store $VERSION" \
+              --notes "Imposed Store $VERSION (version code $VERSION_CODE)."
+          fi
+          DOWNLOAD_URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$ASSET"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$RUNNER_TEMP/verified-store.apk" "$DOWNLOAD_URL"
+          REMOTE_SHA="$(sha256sum "$RUNNER_TEMP/verified-store.apk" | awk '{print $1}')"
+          [[ "$REMOTE_SHA" == "$APK_SHA256" ]] || { echo "::error::Published APK checksum mismatch."; exit 1; }
+          jq -n --arg version "$VERSION" --argjson versionCode "$VERSION_CODE" \
+            --arg minimumVersion "1.0.0" --arg downloadUrl "$DOWNLOAD_URL" \
+            --arg sha256 "$APK_SHA256" \
+            '{version:$version,versionCode:$versionCode,minimumVersion:$minimumVersion,downloadUrl:$downloadUrl,sha256:$sha256}' > latest.json
+          MANIFEST_SHA="$(gh api "repos/$GITHUB_REPOSITORY/contents/latest.json" --jq '.sha' 2>/dev/null || true)"
+          MANIFEST_CONTENT="$(base64 -w 0 latest.json)"
+          if [[ -n "$MANIFEST_SHA" ]]; then
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/latest.json" \
+              -f message="Publish Imposed Store $VERSION manifest" -f content="$MANIFEST_CONTENT" \
+              -f sha="$MANIFEST_SHA" -f branch="main"
+          else
+            gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/latest.json" \
+              -f message="Publish Imposed Store $VERSION manifest" -f content="$MANIFEST_CONTENT" -f branch="main"
+          fi
+          echo "Published Imposed Store $VERSION with verified SHA-256 $APK_SHA256."
