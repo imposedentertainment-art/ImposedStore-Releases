@@ -197,3 +197,6 @@ Build the latest private main source now that download metadata recovery, persis
 <!-- Rebuild 1.5.1 after off-main-thread catalogue filtering and non-exported uninstall receiver hardening. -->
 
 <!-- Build 1.5.1 now: private source includes final search responsiveness, installer recovery and source-lock security fixes. -->
+
+
+Production build request: Build Imposed Store 1.5.1 (versionCode 32) from the latest private main source after fixing Android signing lineage API usage and local download refresh declaration order. Preserve application ID art.imposed.store and the existing production signing identity. Publish only the verified signed APK and latest.json; never publish private source code.
