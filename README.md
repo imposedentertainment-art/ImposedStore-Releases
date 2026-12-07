@@ -166,3 +166,8 @@ Build and publish the signed Imposed Store 1.4.3 APK from the latest private mai
 
 
 Retry Imposed Store 1.4.3 (versionCode 29) after adding the required Material 3 experimental API opt-in for the native draggable detail sheet. Build the latest private main source, preserve the existing production signing identity, and publish only the verified APK and latest.json.
+
+
+## Imposed Store 1.4.4 production build request (versionCode 30)
+
+Build and publish the signed Imposed Store 1.4.4 APK from the latest private main source. This release fixes installation reliability by moving APK verification and PackageInstaller work into WorkManager and making Android confirmation user actionable. Preserve application ID art.imposed.store and the existing production signing identity. Publish only the verified APK and latest.json; keep private source code private.
