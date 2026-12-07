@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: imposed-store-release
+  group: imposed-store-production-builds
   cancel-in-progress: false
 
 jobs:
