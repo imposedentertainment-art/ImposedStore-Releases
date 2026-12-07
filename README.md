@@ -96,3 +96,9 @@ Build retry for Imposed Store 1.1.0 after resolving Kotlin compilation issue.
 
 - Hardens the exported download-completion receiver to process only Imposed Store-tracked download IDs and exact HTTPS request URLs.
 - Rejects APKs without a known Android package ID or catalogue source before installation.
+
+
+## Imposed Store 1.1.3 (versionCode 20)
+
+- Clearly labels newer releases found in other repositories without offering them as updates for an app locked to its original source.
+- Explains that uninstalling is required before changing repositories and may remove local app data.
