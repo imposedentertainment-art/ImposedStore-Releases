@@ -155,3 +155,6 @@ Rebuild Imposed Store 1.4.1 (versionCode 27) from private main. This is a correc
 ## Imposed Store 1.4.2 production build request (versionCode 28)
 
 Build and publish the signed Imposed Store 1.4.2 APK from the latest private main source. This update adapts the supplied Google Play-inspired UI plan to native Android: persistent app-detail actions, refined four-destination navigation, and real package-manager/download flows. Preserve application ID art.imposed.store and the existing production signing identity. Publish only the verified APK and latest.json; keep private source code private.
+
+
+Retry Imposed Store 1.4.2 production build after fixing the discovery tab's local sort-state references. Build the latest private main source at versionCode 28, preserve the existing production signing identity, and publish only the verified APK and latest.json.
