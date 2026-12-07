@@ -227,3 +227,6 @@ Build the latest private main source. This release repairs F-Droid catalogue loa
 ## Imposed Store 2.0.0 production build request (versionCode 38)
 
 Build the latest private main source. This major release introduces Imposed Studio with on-device APK inspection (package identity, version, SDK requirements, requested permissions, SHA-256 and signer digest), device intelligence, local download-file browsing and repository connectivity diagnostics. It also introduces the premium dark visual system and makes dark mode the first-run default. Preserve package art.imposed.store and the existing production signing key/certificate. Run release unit tests, verify signing continuity and publish only the verified signed APK and latest.json. Keep all private source code out of this public release repository.
+
+
+Retry Imposed Store 2.0.0 production build after fixing the Studio navigation Kotlin syntax error caught by release unit tests. Build private main versionCode 38, run release unit tests, preserve the existing production signing key and certificate, and publish only the verified APK and latest.json.
