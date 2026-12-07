@@ -131,3 +131,5 @@ Build retry for Imposed Store 1.1.0 after resolving Kotlin compilation issue.
 ## Imposed Store 1.3.0 production build request (versionCode 24)
 
 Build and publish the signed Imposed Store 1.3.0 APK from the private source repository. This release adds personalised discovery, source and device-compatibility filters, SemVer-aware release selection, app quick actions and sharing, installation review, and local settings backup/import. Preserve the existing application ID and production signing identity.
+
+Build retry for Imposed Store 1.3.0 after correcting Kotlin compile diagnostics. Build the latest private main source, retaining versionCode 24 and the existing production signing key.
