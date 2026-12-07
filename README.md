@@ -193,3 +193,5 @@ Build and publish the signed Imposed Store 1.5.1 APK from the latest private mai
 Build the latest private main source now that download metadata recovery, persistent installer confirmation, signing-lineage validation, search/filter corrections and uninstall source-lock handling are complete. Preserve package art.imposed.store and the existing production signing key. Publish the verified APK and latest.json only; do not expose private source.
 
 <!-- Final trigger: private main now includes crash-safe download metadata recovery and gzip/HTTPS catalogue transport. -->
+
+<!-- Rebuild 1.5.1 after off-main-thread catalogue filtering and non-exported uninstall receiver hardening. -->
