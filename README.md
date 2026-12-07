@@ -150,3 +150,8 @@ Retry production build for Imposed Store 1.4.1 (versionCode 26): emergency start
 
 
 Rebuild Imposed Store 1.4.1 (versionCode 27) from private main. This is a corrected redesigned build, not the temporary rollback build. Replace the existing v1.4.1 APK asset using the workflow's clobber-safe release publishing path, verify the remote SHA-256, and update latest.json. Keep private source private.
+
+
+## Imposed Store 1.4.2 production build request (versionCode 28)
+
+Build and publish the signed Imposed Store 1.4.2 APK from the latest private main source. This update adapts the supplied Google Play-inspired UI plan to native Android: persistent app-detail actions, refined four-destination navigation, and real package-manager/download flows. Preserve application ID art.imposed.store and the existing production signing identity. Publish only the verified APK and latest.json; keep private source code private.
