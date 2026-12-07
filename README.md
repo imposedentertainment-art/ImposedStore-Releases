@@ -57,3 +57,13 @@ Final feature-complete Imposed Store production source version: 1.0.10 (versionC
 - Keeps the built-in Imposed Entertainment, ApexPulse and F-Droid catalogues active and refreshable.
 - Clears previously saved custom repository configuration so removed sources are no longer queried.
 - Preserves local-only operation, the existing application ID and release signing key.
+
+
+## Imposed Store 1.0.15 (versionCode 16)
+
+- Consolidates matching Android package IDs across repositories while selecting the highest available version code, rather than always preferring a first-party listing.
+- Shows the selected catalogue source and the installed source separately on app listings and app details.
+- Records the repository used for installs performed through Imposed Store and reports it after Android confirms installation.
+- Displays alternative repositories and their available versions without creating duplicate app listings.
+- Improves installation failure explanations for blocked, incompatible, conflicting-signature, invalid and insufficient-storage cases.
+- Retains APK package and signing-certificate verification before installation.
