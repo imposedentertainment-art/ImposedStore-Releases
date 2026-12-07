@@ -205,3 +205,8 @@ Production build request: Build Imposed Store 1.5.1 (versionCode 32) from the la
 ## Imposed Store 1.6.0 production build request (versionCode 33)
 
 Build the latest private main source. This release hardens APK installation by checking the exact catalogue package/version identity, rejecting invalid SHA-256 metadata, enforcing a bounded download size, persisting release metadata across retries, surfacing failed self-update checks and partial catalogue outages, validating imported settings, and adding unit tests for artifact validation. The production workflow must run unit tests and enforce signing-certificate continuity from the first release manifest that records the certificate. Preserve package art.imposed.store and the existing signing key. Publish only the verified APK and latest.json; never expose private source code.
+
+
+## Imposed Store 1.6.2 production build request (versionCode 35)
+
+Build the latest private source. This release additionally pins Imposed Store's own APK updates to the established production signing certificate, on top of the signed F-Droid index verification and the installation, catalogue, settings, diagnostics and release-workflow hardening. Preserve package art.imposed.store and the existing signing key. Publish only the verified APK and latest.json; never expose private source code.
