@@ -171,3 +171,8 @@ Retry Imposed Store 1.4.3 (versionCode 29) after adding the required Material 3 
 ## Imposed Store 1.4.4 production build request (versionCode 30)
 
 Build and publish the signed Imposed Store 1.4.4 APK from the latest private main source. This release fixes installation reliability by moving APK verification and PackageInstaller work into WorkManager and making Android confirmation user actionable. Preserve application ID art.imposed.store and the existing production signing identity. Publish only the verified APK and latest.json; keep private source code private.
+
+
+## Imposed Store 1.5.1 production build request (versionCode 32)
+
+Build and publish the signed Imposed Store 1.5.1 APK from the latest private main source. This update improves search and filtered discovery, download-state refresh and unique download handling, protects installer staging files during cache cleanup, blocks invalid install targets, and releases source locks only after Android confirms a full uninstall. Preserve application ID art.imposed.store and the existing production signing identity. Publish only the verified APK and latest.json; keep private source code private.
