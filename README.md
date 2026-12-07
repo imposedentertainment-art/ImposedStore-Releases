@@ -222,3 +222,8 @@ Build the latest private main source. This release separates the storefront Comp
 ## Imposed Store 1.7.1 production build request (versionCode 37)
 
 Build the latest private main source. This release repairs F-Droid catalogue loading by verifying the signed index with Android-compatible JarFile verification, and fixes the Imposed Store self-update action by allowing only its own package through the source-lock exception while retaining the pinned production signer and Android's installed-signature compatibility checks. Preserve package art.imposed.store and the existing production signing key. Run all release unit tests and publish only the verified signed APK and latest.json; never expose private source code.
+
+
+## Imposed Store 2.0.0 production build request (versionCode 38)
+
+Build the latest private main source. This major release introduces Imposed Studio with on-device APK inspection (package identity, version, SDK requirements, requested permissions, SHA-256 and signer digest), device intelligence, local download-file browsing and repository connectivity diagnostics. It also introduces the premium dark visual system and makes dark mode the first-run default. Preserve package art.imposed.store and the existing production signing key/certificate. Run release unit tests, verify signing continuity and publish only the verified signed APK and latest.json. Keep all private source code out of this public release repository.
