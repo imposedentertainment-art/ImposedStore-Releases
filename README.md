@@ -112,3 +112,12 @@ Build retry for Imposed Store 1.1.0 after resolving Kotlin compilation issue.
 - Records the last successful catalogue refresh and adds local device/build diagnostics.
 - Carries forward the existing screenshot galleries, release notes, app metadata, source-locking, signing verification, update-all, download management, cache controls and self-update flow.
 - No database, accounts, custom repositories or hosted backend.
+
+
+## Imposed Store 1.2.1 (versionCode 22)
+
+- Adds an on-device catalogue snapshot for offline browsing after a successful refresh.
+- Adds per-app update-alert exclusions and controls to resume notifications.
+- Adds download-history filters for active, completed and failed downloads.
+- Adds haptic-feedback preference and expanded local diagnostics.
+- Retains source locks, package/signature verification, downgrade protection and the existing production signing identity.
