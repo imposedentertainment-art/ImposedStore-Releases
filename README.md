@@ -230,3 +230,8 @@ Build the latest private main source. This major release introduces Imposed Stud
 
 
 Retry Imposed Store 2.0.0 production build after fixing the Studio navigation Kotlin syntax error caught by release unit tests. Build private main versionCode 38, run release unit tests, preserve the existing production signing key and certificate, and publish only the verified APK and latest.json.
+
+
+## Imposed Store 2.1.0 production build request (versionCode 39)
+
+Build and publish the latest private main source. This release retires permanent single-source locking and replaces it with exact package identity, Android signing-certificate and valid signing-lineage checks, published SHA-256 verification, and strict version-upgrade protection. It also adds bounded APK inspection, a searchable installed-app library, functional local file management, stronger HTTPS repository checks, and removes automatically generated Featured/Recommended sections that were not genuinely curated. Preserve package art.imposed.store and the existing production signing key/certificate. Run release unit tests, verify signing continuity, and publish only the verified signed APK and latest.json. Never expose private source code.
