@@ -38,6 +38,7 @@ Source labels record provenance only. They do not lock an installed app to one u
 - Consolidates first-party apps under the single **Imposed Entertainment** catalogue source.
 - Keeps Imposed Store, Imposed Entertainment and ApexPulse as distinct app listings.
 - Adds publisher certificate pin checks from release manifests, including first installs when a pin is available.
+- Publishes verified signing-certificate fingerprints for the current Imposed Entertainment and ApexPulse releases; reads F-Droid signer fingerprints from its signed index when present.
 - Requires an authenticated SHA-256 digest for F-Droid APK installs and verifies the F-Droid signer fingerprint when the signed index provides it.
 - Prefers the official Imposed Entertainment release when duplicate catalogue entries have the same Android version code.
 - Tightens pinned signer matching to reject unexpected multi-signer APKs.
