@@ -27,4 +27,4 @@ The private source repository is `imposedentertainment-art/imposed-store`. Produ
 
 **Requested release:** Imposed Store 2.4.0 · version code 44.
 
-This README update requests the production workflow to build, verify and publish the current private `main` branch after correcting the catalogue-cache unit-test runtime dependency. The release manifest (`latest.json`) is the authoritative source for the currently published version, download URL, SHA-256 digest and signing certificate fingerprint.
+This README update requests the production workflow to build, verify and publish the current private `main` branch after removing Android-framework JSON calls from local unit tests. The release manifest (`latest.json`) is the authoritative source for the currently published version, download URL, SHA-256 digest and signing certificate fingerprint.
