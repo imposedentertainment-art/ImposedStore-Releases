@@ -49,3 +49,8 @@ The 2.4.1 publisher-verification improvements remain: first-party manifest signe
 The private application source is maintained in `imposedentertainment-art/imposed-store`. This public repository contains production APK releases, the release manifest, workflow and release documentation only. Private application source is not published here.
 
 The authoritative machine-readable release metadata is [latest.json](https://github.com/imposedentertainment-art/ImposedStore-Releases/blob/main/latest.json).
+
+
+## Production build request
+
+The private source repository has merged Imposed Store **2.4.3** (version code **47**). The production workflow should build and publish this version using the existing production signing key. This request does not authorize publishing private source code or changing the signing identity.
