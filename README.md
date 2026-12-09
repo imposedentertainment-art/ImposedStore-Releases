@@ -44,6 +44,10 @@ Source labels record provenance only. They do not lock an installed app to one u
 - Improves resilience when one catalogue provider is unavailable and makes update notifications open the app.
 - Removes obsolete source-lock state. Source is provenance, not an update restriction.
 
+## Production build request
+
+The private source is now **Imposed Store 2.4.1 · version code 45**. This commit requests the production workflow to build, verify and publish that version.
+
 ## Project and publishing
 
 The private application source is maintained in `imposedentertainment-art/imposed-store`. This public repository contains production APK releases, the release manifest, workflow and release documentation only. Private application source is not published here.
