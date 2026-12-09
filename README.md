@@ -3,13 +3,13 @@
 Official production APK releases for Imposed Store, the Android app marketplace from Imposed Entertainment.
 
 <details>
-<summary>Latest production release: 2.4.1</summary>
+<summary>Latest production release: 2.4.2</summary>
 
-- Version: **2.4.1**
-- Version code: **45**
-- APK: [Download ImposedStore-2.4.1.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.1/ImposedStore-2.4.1.apk)
-- Release notes: [v2.4.1](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.1)
-- SHA-256: `3a729d57645c0837929699fcdac94b269312351bb000c3b792b4a816ce73478f`
+- Version: **2.4.2**
+- Version code: **46**
+- APK: [Download ImposedStore-2.4.2.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.2/ImposedStore-2.4.2.apk)
+- Release notes: [v2.4.2](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.2)
+- SHA-256: `b4a798f72382fe8604bde33260a99bfeba6455c9105a45237c29d09a8d5e56a9`
 - Signing certificate SHA-256: `1B25C3955E5FA6334E0A12BC5AFD40E5FEC99573D8F71899B7F16BE8C82FE1AA`
 
 </details>
@@ -33,28 +33,16 @@ F-Droid's signed repository index is verified against its pinned repository cert
 
 Source labels record provenance only. They do not lock an installed app to one update source.
 
-## 2.4.1 changes
+## 2.4.2 changes
 
-- Consolidates first-party apps under the single **Imposed Entertainment** catalogue source.
-- Keeps Imposed Store, Imposed Entertainment and ApexPulse as distinct app listings.
-- Adds publisher certificate pin checks from release manifests, including first installs when a pin is available.
-- Publishes verified signing-certificate fingerprints for the current Imposed Entertainment and ApexPulse releases; reads F-Droid signer fingerprints from its signed index when present.
-- Requires an authenticated SHA-256 digest for F-Droid APK installs and verifies the F-Droid signer fingerprint when the signed index provides it.
-- Prefers the official Imposed Entertainment release when duplicate catalogue entries have the same Android version code.
-- Tightens pinned signer matching to reject unexpected multi-signer APKs.
-- Shows publisher trust and release provenance in app details and install review.
-- Improves resilience when one catalogue provider is unavailable and makes update notifications open the app.
-- Removes obsolete source-lock state. Source is provenance, not an update restriction.
+- Defines exactly two built-in catalogue sources: **Imposed Entertainment** and **F-Droid**.
+- Keeps Imposed Store, the Imposed Entertainment app and ApexPulse as separate app listings under the Imposed Entertainment brand.
+- Normalises historical labels such as **Apex Pulse**, **ApexPulse**, **Imposed Store** and first-party repository names to the Imposed Entertainment source.
+- Uses the same fixed publisher-source filters in Discover and Search.
+- Clears staged signer-pin metadata on abandoned downloads and removes stale signer metadata when failed downloads are replaced.
+- Adds regression tests for source canonicalisation and the fixed provider list.
 
-## Next production release request
-
-Imposed Store **2.4.2** (version code **46**) is merged into the private source repository and ready for the production workflow.
-
-Release changes:
-- Canonical source filters: **Imposed Entertainment** and **F-Droid** only.
-- Imposed Store, the Imposed Entertainment app and ApexPulse remain individual app listings under the Imposed Entertainment brand.
-- Legacy source aliases such as **Apex Pulse** are normalised to the brand.
-- Download retry/discard paths clear stale publisher-certificate metadata.
+The 2.4.1 publisher-verification improvements remain: first-party manifest signer pins, authenticated F-Droid index/digests, strict signer-set matching, package/version checks, signing-lineage checks and downgrade protection. Source remains provenance, never an update lock.
 
 ## Project and publishing
 
