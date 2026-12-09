@@ -250,3 +250,8 @@ Build and publish the latest private main source. This is the full native UI reb
 ## Imposed Store 2.3.0 production build request (versionCode 42)
 
 Build the latest private main source. This release corrects the catalogue publisher model: Imposed Entertainment is the single first-party source brand, while Imposed Store, Imposed Entertainment (the app) and ApexPulse are app listings. F-Droid remains a separate provider. It also migrates old cached/download provenance labels, consolidates first-party catalogue refresh under one provider with partial-manifest failure handling, extracts catalogue filtering and repository orchestration into testable components, replaces arbitrary first-ten recommendations with a locally version-controlled editorial manifest, and clarifies first-install publisher trust and checksum limitations. Preserve package art.imposed.store and the existing production signing key/certificate. Run release unit tests, verify signing continuity, and publish only the verified signed APK and latest.json. Never expose private source code.
+
+
+## Imposed Store 2.3.1 production build request (versionCode 43)
+
+Build the latest private main source. This follow-up expands Imposed Studio Network Lab to four concurrent HTTPS checks covering the Imposed Entertainment, Imposed Store, ApexPulse and F-Droid catalogue endpoints. Diagnostic redirects are restricted to credential-free HTTPS. It also normalises legacy first-party GitHub repository provenance to the Imposed Entertainment brand. Preserve package art.imposed.store and the existing production signing key/certificate. Run release unit tests, verify signing continuity, and publish only the verified signed APK and latest.json. Never expose private source code.
