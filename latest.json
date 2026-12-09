@@ -1,8 +1,8 @@
 {
-  "version": "2.3.1",
-  "versionCode": 43,
+  "version": "2.4.0",
+  "versionCode": 44,
   "minimumVersion": "1.0.0",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.3.1/ImposedStore-2.3.1.apk",
-  "sha256": "35a81d71193470a2df8d81a284d53296fd0d68043076f310202370729d601fb6",
+  "downloadUrl": "https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.0/ImposedStore-2.4.0.apk",
+  "sha256": "9fa097f96e8b5808edea4f3e87adb6c68c3b8eecbda9714b5448d344b014fb8c",
   "certificateSha256": "1B25C3955E5FA6334E0A12BC5AFD40E5FEC99573D8F71899B7F16BE8C82FE1AA"
 }
