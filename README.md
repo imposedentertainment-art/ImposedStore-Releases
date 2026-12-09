@@ -3,13 +3,13 @@
 Official production APK releases for Imposed Store, the Android app marketplace from Imposed Entertainment.
 
 <details>
-<summary>Latest production release: 2.4.2</summary>
+<summary>Latest production release: 2.4.3</summary>
 
-- Version: **2.4.2**
-- Version code: **46**
-- APK: [Download ImposedStore-2.4.2.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.2/ImposedStore-2.4.2.apk)
-- Release notes: [v2.4.2](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.2)
-- SHA-256: `b4a798f72382fe8604bde33260a99bfeba6455c9105a45237c29d09a8d5e56a9`
+- Version: **2.4.3**
+- Version code: **47**
+- APK: [Download ImposedStore-2.4.3.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.3/ImposedStore-2.4.3.apk)
+- Release notes: [v2.4.3](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.3)
+- SHA-256: `a0d864c07e5a472db7994881e47f16cda4d710e8aab86568dc3976821fda08ab`
 - Signing certificate SHA-256: `1B25C3955E5FA6334E0A12BC5AFD40E5FEC99573D8F71899B7F16BE8C82FE1AA`
 
 </details>
@@ -33,7 +33,10 @@ F-Droid's signed repository index is verified against its pinned repository cert
 
 Source labels record provenance only. They do not lock an installed app to one update source.
 
-## 2.4.2 changes
+## 2.4.3 changes
+
+- Clarifies Imposed Entertainment as the single first-party brand source; Imposed Store, the Imposed Entertainment app and ApexPulse remain separate app listings.
+- Corrects Studio endpoint labels so app release manifests are not presented as catalogue sources.
 
 - Defines exactly two built-in catalogue sources: **Imposed Entertainment** and **F-Droid**.
 - Keeps Imposed Store, the Imposed Entertainment app and ApexPulse as separate app listings under the Imposed Entertainment brand.
@@ -51,6 +54,3 @@ The private application source is maintained in `imposedentertainment-art/impose
 The authoritative machine-readable release metadata is [latest.json](https://github.com/imposedentertainment-art/ImposedStore-Releases/blob/main/latest.json).
 
 
-## Production build request
-
-The private source repository has merged Imposed Store **2.4.3** (version code **47**). The production workflow should build and publish this version using the existing production signing key. This request does not authorize publishing private source code or changing the signing identity.
