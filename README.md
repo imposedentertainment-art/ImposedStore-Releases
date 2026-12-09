@@ -46,6 +46,16 @@ Source labels record provenance only. They do not lock an installed app to one u
 - Improves resilience when one catalogue provider is unavailable and makes update notifications open the app.
 - Removes obsolete source-lock state. Source is provenance, not an update restriction.
 
+## Next production release request
+
+Imposed Store **2.4.2** (version code **46**) is merged into the private source repository and ready for the production workflow.
+
+Release changes:
+- Canonical source filters: **Imposed Entertainment** and **F-Droid** only.
+- Imposed Store, the Imposed Entertainment app and ApexPulse remain individual app listings under the Imposed Entertainment brand.
+- Legacy source aliases such as **Apex Pulse** are normalised to the brand.
+- Download retry/discard paths clear stale publisher-certificate metadata.
+
 ## Project and publishing
 
 The private application source is maintained in `imposedentertainment-art/imposed-store`. This public repository contains production APK releases, the release manifest, workflow and release documentation only. Private application source is not published here.
