@@ -1,4 +1,5 @@
 name: Build and publish Imposed Store
+# Catalogue update: include Imposed Racing under the existing Imposed Entertainment publisher.
 
 on:
   push:
