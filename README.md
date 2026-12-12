@@ -3,13 +3,13 @@
 Official production APK releases for Imposed Store, the Android app marketplace from Imposed Entertainment.
 
 <details>
-<summary>Latest production release: 2.4.3</summary>
+<summary>Latest production release: 2.4.4</summary>
 
-- Version: **2.4.3**
-- Version code: **47**
-- APK: [Download ImposedStore-2.4.3.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.3/ImposedStore-2.4.3.apk)
-- Release notes: [v2.4.3](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.3)
-- SHA-256: `a0d864c07e5a472db7994881e47f16cda4d710e8aab86568dc3976821fda08ab`
+- Version: **2.4.4**
+- Version code: **48**
+- APK: [Download ImposedStore-2.4.4.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.4/ImposedStore-2.4.3.apk)
+- Release notes: [v2.4.4](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.4)
+- SHA-256: `aab01af18054d7a234c27b74c9700198b4f99f2d98c5e4eea0e434225a4713cd`
 - Signing certificate SHA-256: `1B25C3955E5FA6334E0A12BC5AFD40E5FEC99573D8F71899B7F16BE8C82FE1AA`
 
 </details>
