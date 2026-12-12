@@ -3,13 +3,13 @@
 Official production APK releases for Imposed Store, the Android app marketplace from Imposed Entertainment.
 
 <details>
-<summary>Latest production release: 2.4.4</summary>
+<summary>Latest production release: 2.4.5</summary>
 
-- Version: **2.4.4**
-- Version code: **48**
-- APK: [Download ImposedStore-2.4.4.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.4/ImposedStore-2.4.3.apk)
-- Release notes: [v2.4.4](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.4)
-- SHA-256: `aab01af18054d7a234c27b74c9700198b4f99f2d98c5e4eea0e434225a4713cd`
+- Version: **2.4.5**
+- Version code: **49**
+- APK: [Download ImposedStore-2.4.5.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.5/ImposedStore-2.4.3.apk)
+- Release notes: [v2.4.5](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.5)
+- SHA-256: `cc766f69c97460f75262ad2eefad8fdd82f95cfaee240a4d130d52d0f81380db`
 - Signing certificate SHA-256: `1B25C3955E5FA6334E0A12BC5AFD40E5FEC99573D8F71899B7F16BE8C82FE1AA`
 
 </details>
@@ -32,6 +32,15 @@ Imposed Store uses Android's native installer. Before installation it checks the
 F-Droid's signed repository index is verified against its pinned repository certificate. F-Droid APKs must have a digest authenticated by that index. When the index publishes an APK signer fingerprint, Imposed Store pins and checks that certificate as well.
 
 Source labels record provenance only. They do not lock an installed app to one update source.
+
+## 2.4.5 changes
+
+- Persists the authenticated F-Droid index and uses ETag/Last-Modified conditional requests, avoiding a full index download when the publisher has not changed it.
+- Streams the signed index archive to disk and verifies the pinned F-Droid certificate before parsing.
+- Fetches first-party app manifests concurrently, removing serial endpoint delays from catalogue refresh.
+- Makes offline catalogue cache writes atomic and caps decompressed cache reads.
+- Moves Imposed Studio installed-app and downloads-folder scans off the main thread.
+- Removes the duplicate Imposed Store manifest fetch during startup and reuses the common catalogue pipeline for background update checks.
 
 ## 2.4.3 changes
 
