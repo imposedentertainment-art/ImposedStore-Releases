@@ -9,8 +9,8 @@ Official production APK releases for Imposed Store, the Android app marketplace 
 - Version code: **50**
 - APK: [Download ImposedStore-2.4.6.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.6/ImposedStore-2.4.6.apk)
 - Release notes: [v2.4.6](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.6)
-- SHA-256: _Awaiting the verified production APK artifact._
-- Signing certificate SHA-256: unchanged from the existing production signing key.
+- SHA-256: `410298d428a1b5b67137a77c731bf510c4ae3d533bc82fe8cb7da4da8d3d6bf4`
+- Signing certificate SHA-256: `1B25C3955E5FA6334E0A12BC5AFD40E5FEC99573D8F71899B7F16BE8C82FE1AA`
 
 </details>
 
