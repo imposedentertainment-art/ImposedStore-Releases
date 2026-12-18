@@ -3,14 +3,14 @@
 Official production APK releases for Imposed Store, the Android app marketplace from Imposed Entertainment.
 
 <details>
-<summary>Latest production release: 2.4.5</summary>
+<summary>Latest production release: 2.4.6</summary>
 
-- Version: **2.4.5**
-- Version code: **49**
-- APK: [Download ImposedStore-2.4.5.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.5/ImposedStore-2.4.3.apk)
-- Release notes: [v2.4.5](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.5)
-- SHA-256: `cc766f69c97460f75262ad2eefad8fdd82f95cfaee240a4d130d52d0f81380db`
-- Signing certificate SHA-256: `1B25C3955E5FA6334E0A12BC5AFD40E5FEC99573D8F71899B7F16BE8C82FE1AA`
+- Version: **2.4.6**
+- Version code: **50**
+- APK: [Download ImposedStore-2.4.6.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.6/ImposedStore-2.4.6.apk)
+- Release notes: [v2.4.6](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.6)
+- SHA-256: _Published after the signed production build completes._
+- Signing certificate SHA-256: unchanged from the existing production signing key.
 
 </details>
 
@@ -32,6 +32,18 @@ Imposed Store uses Android's native installer. Before installation it checks the
 F-Droid's signed repository index is verified against its pinned repository certificate. F-Droid APKs must have a digest authenticated by that index. When the index publishes an APK signer fingerprint, Imposed Store pins and checks that certificate as well.
 
 Source labels record provenance only. They do not lock an installed app to one update source.
+
+## 2.4.6 changes
+
+- Prevents partial provider failures from replacing the last complete catalogue snapshot.
+- Serializes catalogue refreshes and protects the verified F-Droid archive and metadata from concurrent writes.
+- Verifies newly downloaded F-Droid index signatures before replacing the cached trusted index.
+- Applies bounded response sizes and request deadlines to catalogue networking.
+- Requires first-party APK artifact digests and pinned publisher certificates before installation.
+- Excludes test/preview first-party releases from the public catalogue.
+- Keeps silent background update checks running when notification permission is unavailable and filters incompatible updates.
+- Moves Device Intelligence package enumeration off the UI thread and removes repeated per-package metadata queries.
+- Corrects offline catalogue cache accounting and reports update-check failures accurately.
 
 ## 2.4.5 changes
 
