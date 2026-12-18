@@ -3,13 +3,13 @@
 Official production APK releases for Imposed Store, the Android app marketplace from Imposed Entertainment.
 
 <details>
-<summary>Latest production release: 2.4.6</summary>
+<summary>Latest production release: 2.4.8</summary>
 
-- Version: **2.4.6**
-- Version code: **50**
-- APK: [Download ImposedStore-2.4.6.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.6/ImposedStore-2.4.6.apk)
-- Release notes: [v2.4.6](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.6)
-- SHA-256: `410298d428a1b5b67137a77c731bf510c4ae3d533bc82fe8cb7da4da8d3d6bf4`
+- Version: **2.4.8**
+- Version code: **52**
+- APK: [Download ImposedStore-2.4.8.apk](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/download/v2.4.8/ImposedStore-2.4.8.apk)
+- Release notes: [v2.4.8](https://github.com/imposedentertainment-art/ImposedStore-Releases/releases/tag/v2.4.8)
+- SHA-256: _Published after the signed production build completes._
 - Signing certificate SHA-256: `1B25C3955E5FA6334E0A12BC5AFD40E5FEC99573D8F71899B7F16BE8C82FE1AA`
 
 </details>
@@ -32,6 +32,26 @@ Imposed Store uses Android's native installer. Before installation it checks the
 F-Droid's signed repository index is verified against its pinned repository certificate. F-Droid APKs must have a digest authenticated by that index. When the index publishes an APK signer fingerprint, Imposed Store pins and checks that certificate as well.
 
 Source labels record provenance only. They do not lock an installed app to one update source.
+
+## 2.4.8 changes
+
+- Fixes F-Droid HTTP 304 handling so verified cached indexes are reused correctly.
+- Preserves cancellation through provider, download-verification and background-worker tasks.
+- Requires a valid APK SHA-256 for every install source and a pinned publisher certificate for every Imposed release.
+- Validates package IDs, release URLs, stable channels and complete official manifests before publication.
+- Prevents incomplete official-provider refreshes from replacing the last complete catalogue.
+- Binds GitHub asset digests to the exact APK URL selected from a release.
+- Hardens offline catalogue cache size, corruption recovery and per-entry validation.
+- Prevents duplicate downloads and validates retry metadata before starting another transfer.
+- Keeps download progress and install states live while work is active; interrupted verification becomes retryable.
+- Bulk-reads installed package versions and queries only tracked DownloadManager records.
+- Replaces unmanaged manifest futures with structured concurrency and removes duplicate startup work.
+- Memoizes catalogue shelves, categories and Library projections; caches installed app icons.
+- Moves settings backup, cache sizing, catalogue persistence, APK file operations and file deletion off the UI thread.
+- Improves Unicode and typo-tolerant search and sorts by Android version code.
+- Fixes compact card density, haptic controls, action labels, status visibility, metadata layout and install-block explanations.
+- Displays the real Imposed Store launcher icon in its catalogue listing.
+- Adds regression tests for package validation, release digests, Unicode search, version sorting and stable-channel filtering.
 
 ## 2.4.6 changes
 
